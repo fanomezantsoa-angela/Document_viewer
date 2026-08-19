@@ -19,7 +19,7 @@ export function extractEntities(text: string): Entity[] {
 
     entities.push({
       text: match[0],
-      type,
+      label: type,
       start: match.index,
       end: match.index + match[0].length,
       confidence,

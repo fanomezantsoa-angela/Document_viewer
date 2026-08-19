@@ -1,6 +1,6 @@
 export interface Entity {
   text: string;
-  type: string;
+  label: string;
   start: number;
   end: number;
   confidence: number;

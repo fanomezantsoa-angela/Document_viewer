@@ -1,5 +1,5 @@
 import { UploadRecord } from "../types";
-import { extractEntities } from "../utils/entityExtraction";
+import { extractEntities } from "../services/entityExtracting";
 import { extractDocumentText } from "./documentTextExtractor";
 
 type UploadStore = Map<string, UploadRecord>;
@@ -24,7 +24,7 @@ export async function processDocument(
     const text = await extractDocumentText(record);
 
     record.extractedText = text;
-    record.entities = extractEntities(text);
+    record.entities = await extractEntities(text);
     record.confidenceScore = calculateConfidenceScore(text);
     record.status = "completed";
     record.progress = 100;

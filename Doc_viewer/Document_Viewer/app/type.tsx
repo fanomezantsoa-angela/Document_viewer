@@ -5,7 +5,9 @@ interface Entity {
   end: number; 
   confidence: number; 
   context: string; 
-}
+} 
+
+
 interface DocumentViewHeaderProps {
   setCurrentPage: React.Dispatch<React.SetStateAction<number>>;
   pageNumber: number ;
