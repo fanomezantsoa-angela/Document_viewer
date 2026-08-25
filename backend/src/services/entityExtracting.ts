@@ -1,5 +1,5 @@
 import { Entity } from "../types";
-const NER_BASE = process.env.NER_SERVICE_URL ?? "http://127.0.0.1:8000";
+const NER_BASE = "https://docviewerauthocr.onrender.com/api";
 
 export async function extractEntities(text: string): Promise<Entity[]> {
   if (!text) return [];
