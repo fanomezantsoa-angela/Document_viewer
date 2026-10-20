@@ -12,6 +12,6 @@ export async function extractEntities(text: string): Promise<Entity[]> {
 
   if (!res.ok) throw new Error(`NER service error ${res.status}`);
 
-  const data = await res.json();
+  const data = (await res.json()) as { entities?: Entity[] };
   return data.entities ?? [];
 }
